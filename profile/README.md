@@ -1,23 +1,13 @@
 # BEAM/Erlang
 
-Modern BEAM and Erlang tools from the Erlangsters community.
+> BEAM/Erlang is a work in progress and under heavy development.
 
-We develop two distributions around one virtual machine:
+This is the runtime work of [Erlangsters](https://erlangsters.org). Two distributions share one virtual machine.
 
-- **[BEAM/Erlang](https://github.com/beam-erlang/beam-erlang)** provides the shared virtual machine, modern command-line tools, libraries, and C embedding SDK.
-- **[Erlangsters Erlang/OTP](https://github.com/beam-erlang/erlang-otp)** is an independent Erlang/OTP distribution built against the installed BEAM/Erlang SDK.
+BEAM/Erlang is the BEAM as its own distribution. It runs Erlang bytecode. A native program can start the machine through a public C interface. The application chooses the runtime services it includes. The `beam` command is how a developer works with that: a project describes what it depends on, and `beam` builds that selection, installs it, and runs it. Packaging is part of this distribution.
 
-**[BEAM Packages](https://github.com/beam-erlang/beam-erlang-package)** provides package management, build tooling, and the package format.
+Erlang/OTP is the other distribution. It is built on the installed BEAM/Erlang SDK and uses that same virtual machine. It brings the environment Erlang developers already know: the shell, `erl`, `erlc`, and the OTP applications, with OTP 29 as its compatibility target.
 
-## Build and setup tooling
+One machine, two ways to arrive. You can embed it and compose a system around the services you chose. You can open an Erlang shell and work in the OTP environment. The libraries and workflow tools are in the [erlangsters](https://github.com/erlangsters) organization.
 
-We're also preparing dedicated release builders and GitHub Actions for installing both distributions in workflows.
-
-| Distribution | Release builds | Workflow setup |
-| --- | --- | --- |
-| BEAM/Erlang | [build-beam-erlang](https://github.com/beam-erlang/build-beam-erlang) | [setup-beam-erlang](https://github.com/beam-erlang/setup-beam-erlang) |
-| Erlangsters Erlang/OTP | [build-erlang-otp](https://github.com/beam-erlang/build-erlang-otp) | [setup-erlang-otp](https://github.com/beam-erlang/setup-erlang-otp) |
-
-Development is ongoing. The distribution repositories document current capabilities and compatibility status.
-
-**[Explore the project →](https://beam.erlangsters.org/)** · [Website source](https://github.com/beam-erlang/beam-erlangsters-org) · [Upstream OTP reference](https://github.com/beam-erlang/erlang-otp-upstream)
+[beam.erlangsters.org](https://beam.erlangsters.org) · [erlangsters.org](https://erlangsters.org)
